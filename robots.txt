@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://beppu-pickleball.github.io/sitemap.xml
