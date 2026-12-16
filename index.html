@@ -146,6 +146,8 @@ section{padding-top:36px}
 .dd .vn{color:#fff;font-weight:700;font-size:9px;border-radius:4px;padding:1px 3px;white-space:nowrap;max-width:100%;overflow:hidden}
 .dd .tm{font-size:9px;color:var(--ink)}
 .dd .fl{font-size:9px;font-weight:700;color:#fff;background:var(--red);border-radius:50%;width:16px;height:16px;display:grid;place-items:center}
+.dd .hd{font-size:9px;font-weight:700;color:#dc2626;line-height:1.15;text-align:center}
+.dd .ev{font-size:9px;font-weight:700;color:#be185d;line-height:1.15;text-align:center}
 .dd.past{opacity:.38}
 .dd.today{box-shadow:inset 0 0 0 2px var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;margin-top:2px}
@@ -391,6 +393,8 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 8px}
       ev[k]={p:place,t:t,full:r.querySelector('.s').textContent.indexOf('満員')>-1};
       var ym=k.slice(0,7); if(months.indexOf(ym)<0) months.push(ym);
     });
+    var hol={'2027-01-01':'元日','2027-01-11':'成人の日','2027-02-11':'建国記念の日','2027-02-23':'天皇誕生日','2027-03-21':'春分の日','2027-03-22':'振替休日'};
+    var evt={'2026-12-24':'イブ','2026-12-25':'Xmas','2026-12-31':'大晦日','2027-01-02':'お正月','2027-01-03':'お正月','2027-02-03':'節分','2027-02-14':'バレンタイン','2027-03-03':'ひなまつり'};
     var en=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
     var out='';
     months.forEach(function(ym){
@@ -401,8 +405,10 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 8px}
       for(var i=0;i<lead;i++) h+='<div class="dd empty"></div>';
       for(var d=1;d<=days;d++){
         var dt=new Date(y,m-1,d), wd=dt.getDay(), key=ym+'-'+(d<10?'0':'')+d, e=ev[key];
-        var cls='dd'+(wd==0?' sun':wd==6?' sat':'')+(e?' prac':'')+(dt<today?' past':'')+(+dt==+today?' today':'');
+        var hn=hol[key], ev2=evt[key];
+        var cls='dd'+(wd==0||hn?' sun':wd==6?' sat':'')+(e?' prac':'')+(dt<today?' past':'')+(+dt==+today?' today':'');
         h+='<div class="'+cls+'"><span class="n">'+d+'</span>';
+        if(hn) h+='<span class="hd">'+hn+'</span>'; else if(ev2) h+='<span class="ev">'+ev2+'</span>';
         if(e){ h+='<span class="vn" style="background:'+(col[e.p]||'#f07a1a')+'">'+e.p+'</span><span class="tm">'+e.t+'〜</span>'+(e.full?'<span class="fl" aria-label="満員御礼">満</span>':''); }
         h+='</div>';
       }
