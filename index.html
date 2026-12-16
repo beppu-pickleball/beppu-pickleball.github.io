@@ -102,8 +102,8 @@ section{padding-top:36px}
 .steam.s2{left:34%;animation-delay:2s;width:32%}
 .steam.s3{left:62%;animation-delay:4s}
 @keyframes steam{0%{opacity:0;transform:translateY(0) scaleX(.8)}25%{opacity:.9}100%{opacity:0;transform:translateY(-75%) scaleX(1.3)}}
-.btn-full{border:3px solid var(--red);border-radius:12px;transform:rotate(-4deg);font-family:var(--font-display);font-weight:400;font-size:22px;letter-spacing:.2em;animation:stamp .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:1.3s}
-@keyframes stamp{0%{opacity:0;transform:rotate(-4deg) scale(2.4)}60%{opacity:1;transform:rotate(-4deg) scale(.92)}100%{opacity:1;transform:rotate(-4deg) scale(1)}}
+.btn-full{border:3px solid var(--red);border-radius:12px;font-family:var(--font-display);font-weight:400;font-size:22px;letter-spacing:.2em;animation:stamp .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:1.3s}
+@keyframes stamp{0%{opacity:0;transform:scale(2.4)}60%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
 .logo{animation:hop 4s ease-in-out infinite}
 @keyframes hop{0%,70%,100%{transform:translateY(0)}76%{transform:translateY(-9px)}82%{transform:translateY(0)}87%{transform:translateY(-4px)}92%{transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){.steam{display:none}.btn-full,.logo{animation:none!important}}
@@ -125,6 +125,26 @@ section{padding-top:36px}
 .notice{margin-top:12px;background:var(--ball);border-radius:14px;padding:14px 16px;font-size:14px;font-weight:700;line-height:1.6}
 .notice a{color:var(--deep)}
 
+/* calendar */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.month{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 10px 10px;margin-bottom:12px}
+.month h3{display:flex;align-items:baseline;gap:8px;padding:0 4px 8px;font-size:15px}
+.month h3 b{font-family:var(--font-display);font-weight:400;font-size:28px;color:var(--or);line-height:1}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.dow{text-align:center;font-size:10px;font-weight:700;color:var(--muted);padding-bottom:2px}
+.dow.sat{color:#2563eb}.dow.sun{color:#dc2626}
+.dd{min-height:58px;border-radius:8px;background:var(--pale);padding:3px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;line-height:1.2}
+.dd.empty{background:none}
+.dd .n{font-weight:700;font-size:12px}
+.dd.sun .n{color:#dc2626}.dd.sat .n{color:#2563eb}
+.dd.prac{background:#fff3e6;outline:2px solid var(--or)}
+.dd .vn{color:#fff;font-weight:700;font-size:9px;border-radius:4px;padding:1px 3px;white-space:nowrap;max-width:100%;overflow:hidden}
+.dd .tm{font-size:9px;color:var(--ink)}
+.dd .fl{font-size:9px;font-weight:700;color:#fff;background:var(--red);border-radius:50%;width:16px;height:16px;display:grid;place-items:center}
+.dd.past{opacity:.38}
+.dd.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;margin-top:2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 /* photos */
 .scroller{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .scroller figure{margin:0;flex:0 0 82%;scroll-snap-align:start}
@@ -218,7 +238,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 8px}
   </div>
 
   <div class="tiles">
-    <a class="tile card" href="#schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>日程</b><span>12月・1月</span></a>
+    <a class="tile card" href="#schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>日程</b><span>カレンダー</span></a>
     <a class="tile card" href="#venues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><b>会場</b><span>地図・駐車場</span></a>
     <a class="tile card" href="#join"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><b>参加方法</b><span>一般800円・現金のみ</span></a>
     <a class="tile card" href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 17h.01"/></svg><b>よくある質問</b><span>初心者・駐車場など</span></a>
@@ -226,8 +246,9 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 8px}
 </section>
 
 <section id="schedule">
-  <h2 class="h2">これからの日程</h2>
-  <div class="card list" id="sched">
+  <h2 class="h2">練習日程</h2>
+  <div id="cal"></div>
+  <div class="card list sr" id="sched">
     <div class="row" data-date="2026-12-20"><span class="d">12/20</span><span class="v">北部地区公民館<br>15:00〜18:00</span><span class="s">満員御礼</span></div>
     <div class="row" data-date="2026-12-27"><span class="d">12/27</span><span class="v">中部地区公民館<br>15:00〜18:00</span><span class="s">満員御礼</span></div>
     <div class="row" data-date="2027-01-10"><span class="d">1/10</span><span class="v">南部地区公民館<br>12:00〜15:00</span><span class="s">満員御礼</span></div>
@@ -235,7 +256,8 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 8px}
     <div class="row" data-date="2027-01-24"><span class="d">1/24</span><span class="v">西部地区公民館<br>13:00〜16:00</span><span class="s">満員御礼</span></div>
     <div class="row" data-date="2027-01-31"><span class="d">1/31</span><span class="v">南部地区公民館<br>13:00〜16:00</span><span class="s">満員御礼</span></div>
   </div>
-  <p class="small muted">すべて日曜日です。募集状況は12月15日時点です。</p>
+  <div class="legend"><span><i style="background:#2563eb"></i>北部</span><span><i style="background:#8a5a2b"></i>中部</span><span><i style="background:#15803d"></i>西部</span><span><i style="background:#e0531f"></i>南部</span><span><i style="background:#7c3aed"></i>朝日大平山</span></div>
+  <p class="small muted">「満」は満員御礼です。募集状況は12月15日時点です。</p>
   <div class="notice">2月の練習日程は、<u>1月上旬にInstagram</u>でお知らせします！<br><a href="https://www.instagram.com/beppu.pickleball/">@beppu.pickleball</a> をフォローしてチェック</div>
 </section>
 
@@ -354,6 +376,35 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 8px}
     document.getElementById('next-where').textContent='次の日程はInstagramでお知らせします';
     document.getElementById('next-full').hidden=true;
   }
+  // カレンダーを日程の一覧から作る（月曜はじまり）
+  (function(){
+    var col={'北部':'#2563eb','中部':'#8a5a2b','西部':'#15803d','南部':'#e0531f','朝日大平山':'#7c3aed'};
+    var ev={}, months=[];
+    rows.forEach(function(r){
+      var k=r.getAttribute('data-date'); var v=r.querySelector('.v').innerHTML.split('<br>');
+      var place=v[0].replace('地区公民館',''); var t=(v[1]||'').split('〜')[0];
+      ev[k]={p:place,t:t,full:r.querySelector('.s').textContent.indexOf('満員')>-1};
+      var ym=k.slice(0,7); if(months.indexOf(ym)<0) months.push(ym);
+    });
+    var en=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+    var out='';
+    months.forEach(function(ym){
+      var y=+ym.slice(0,4), m=+ym.slice(5,7);
+      var first=new Date(y,m-1,1), days=new Date(y,m,0).getDate(), lead=(first.getDay()+6)%7;
+      var h='<div class="month"><h3><b>'+m+'月</b><span class="muted" style="font-size:12px">'+y+' '+en[m-1]+'</span></h3><div class="grid">';
+      ['月','火','水','木','金','土','日'].forEach(function(d,i){h+='<div class="dow'+(i==5?' sat':i==6?' sun':'')+'">'+d+'</div>';});
+      for(var i=0;i<lead;i++) h+='<div class="dd empty"></div>';
+      for(var d=1;d<=days;d++){
+        var dt=new Date(y,m-1,d), wd=dt.getDay(), key=ym+'-'+(d<10?'0':'')+d, e=ev[key];
+        var cls='dd'+(wd==0?' sun':wd==6?' sat':'')+(e?' prac':'')+(dt<today?' past':'')+(+dt==+today?' today':'');
+        h+='<div class="'+cls+'"><span class="n">'+d+'</span>';
+        if(e){ h+='<span class="vn" style="background:'+(col[e.p]||'#f07a1a')+'">'+e.p+'</span><span class="tm">'+e.t+'〜</span>'+(e.full?'<span class="fl" aria-label="満員御礼">満</span>':''); }
+        h+='</div>';
+      }
+      out+=h+'</div></div>';
+    });
+    document.getElementById('cal').innerHTML=out;
+  })();
   // 下のメニューで今いる場所を光らせる
   var links=[].slice.call(document.querySelectorAll('.nav a'));
   var ids=['top','schedule','venues','join','faq'];
