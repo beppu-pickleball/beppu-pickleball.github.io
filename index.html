@@ -91,8 +91,8 @@ section{padding-top:36px}
 .notice a{color:var(--deep)}
 
 /* photos */
-.scroller{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -18px;padding-left:18px;padding-right:18px}
-.scroller figure{margin:0;flex:0 0 78%;scroll-snap-align:start}
+.scroller{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.scroller figure{margin:0;flex:0 0 82%;scroll-snap-align:start}
 .scroller img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
 .scroller figcaption{font-size:12px;color:var(--muted);margin-top:4px}
 
@@ -101,7 +101,7 @@ section{padding-top:36px}
 .facts dt{padding:11px 14px;background:var(--cream);font-weight:700;border-bottom:1px solid var(--line)}
 .facts dd{margin:0;padding:11px 14px;border-bottom:1px solid var(--line);line-height:1.6}
 .facts dt:last-of-type,.facts dd:last-of-type{border-bottom:none}
-.tl{display:grid;grid-template-columns:1fr 2.6fr 1fr;border-radius:14px;overflow:hidden;margin-top:12px;font-size:13px;text-align:center}
+.tl{display:grid;grid-template-columns:1.2fr 2.2fr 1.2fr;border-radius:14px;overflow:hidden;margin-top:12px;font-size:13px;text-align:center}
 .tl div{padding:10px 6px;line-height:1.4}
 .tl b{display:block;font-size:15px}
 .tl .a{background:var(--ball)}.tl .g{background:var(--or);color:#fff}.tl .c{background:var(--deep);color:#fff}
@@ -140,7 +140,7 @@ details[open] summary::after{content:"−"}
 details p{margin:0 0 14px;font-size:14px;color:#5c4535;line-height:1.7}
 
 /* contact */
-.contact{margin-top:36px;background:var(--or);color:#fff;border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;gap:12px}
+.contact{margin-top:0;background:var(--or);color:#fff;border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;gap:12px}
 .contact p{margin:0}
 .contact .big{font-family:var(--font-display);font-size:20px;line-height:1.4}
 footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 8px}
@@ -220,9 +220,9 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 8px}
     <dt>コート</dt><dd>全3面で試合と練習</dd>
   </dl>
   <div class="tl" role="list">
-    <div class="a" role="listitem">最初の30分<b>練習</b></div>
+    <div class="a" role="listitem">最初30分<b>練習</b></div>
     <div class="g" role="listitem">終了15分前まで<b>試合</b></div>
-    <div class="c" role="listitem">最後の15分<b>片付け</b></div>
+    <div class="c" role="listitem">最後15分<b>片付け</b></div>
   </div>
   <p class="small muted">例）15:00〜18:00の回：15:30から試合、17:45から片付け</p>
 </section>
