@@ -138,6 +138,12 @@ section{padding:64px 0}
 .next-box .ic{flex:none;font-family:var(--font-display);font-size:28px;line-height:1;background:var(--sky-deep);color:#fff;border-radius:12px;padding:10px 12px}
 .next-box p{margin:0;font-weight:700;font-size:17px;line-height:1.6}
 .next-box a{color:var(--sky-deep)}
+.venues{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.venue{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.venue h3{font-size:18px;color:var(--sky-deep)}
+.venue p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+.venue .vh{display:block;font-size:13px}
+.venue .map{margin-top:auto;align-self:flex-start;background:var(--sky);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:10px}
 /* steps */
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
 .steps li{counter-increment:s;background:#fff;border-radius:16px;padding:22px 20px 20px;border:2px solid var(--line);position:relative}
@@ -187,6 +193,7 @@ footer{background:#6e2c07;color:#ffd9bd;font-size:13px;padding:22px 0;text-align
       <li><a href="#info">練習会</a></li>
       <li><a href="#photos">写真</a></li>
       <li><a href="#schedule">日程</a></li>
+      <li><a href="#venues">会場</a></li>
       <li><a href="#join">参加方法</a></li>
       <li><a href="#faq">よくある質問</a></li>
       <li><a href="#contact">お問い合わせ</a></li>
@@ -318,7 +325,21 @@ footer{background:#6e2c07;color:#ffd9bd;font-size:13px;padding:22px 0;text-align
   </div>
 </section>
 
-<section id="join" class="alt">
+<section id="venues" class="alt">
+  <div class="wrap">
+    <div class="sec-title"><h2>会場</h2><span>Venues</span></div>
+    <div class="venues">
+      <div class="venue"><h3>北部地区公民館</h3><p>〒874-0023 別府市上人ケ浜町6番54号<span class="vh">別府競輪場の南側</span></p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%88%A5%E5%BA%9C%E5%B8%82%E5%8C%97%E9%83%A8%E5%9C%B0%E5%8C%BA%E5%85%AC%E6%B0%91%E9%A4%A8%20%E5%88%A5%E5%BA%9C%E5%B8%82%E4%B8%8A%E4%BA%BA%E3%82%B1%E6%B5%9C%E7%94%BA6%E7%95%AA54%E5%8F%B7">地図を開く →</a></div>
+      <div class="venue"><h3>中部地区公民館</h3><p>〒874-0912 別府市南須賀町2番26号</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%88%A5%E5%BA%9C%E5%B8%82%E4%B8%AD%E9%83%A8%E5%9C%B0%E5%8C%BA%E5%85%AC%E6%B0%91%E9%A4%A8%20%E5%88%A5%E5%BA%9C%E5%B8%82%E5%8D%97%E9%A0%88%E8%B3%80%E7%94%BA2%E7%95%AA26%E5%8F%B7">地図を開く →</a></div>
+      <div class="venue"><h3>西部地区公民館</h3><p>〒874-0826 別府市鶴見園町2番7号</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%88%A5%E5%BA%9C%E5%B8%82%E8%A5%BF%E9%83%A8%E5%9C%B0%E5%8C%BA%E5%85%AC%E6%B0%91%E9%A4%A8%20%E5%88%A5%E5%BA%9C%E5%B8%82%E9%B6%B4%E8%A6%8B%E5%9C%92%E7%94%BA2%E7%95%AA7%E5%8F%B7">地図を開く →</a></div>
+      <div class="venue"><h3>南部地区公民館</h3><p>〒874-0947 別府市浜脇1丁目8番20号</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%88%A5%E5%BA%9C%E5%B8%82%E5%8D%97%E9%83%A8%E5%9C%B0%E5%8C%BA%E5%85%AC%E6%B0%91%E9%A4%A8%20%E5%88%A5%E5%BA%9C%E5%B8%82%E6%B5%9C%E8%84%871%E4%B8%81%E7%9B%AE8%E7%95%AA20%E5%8F%B7">地図を開く →</a></div>
+      <div class="venue"><h3>朝日大平山地区公民館</h3><p>〒874-0844 別府市火売8組</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%88%A5%E5%BA%9C%E5%B8%82%E6%9C%9D%E6%97%A5%E5%A4%A7%E5%B9%B3%E5%B1%B1%E5%9C%B0%E5%8C%BA%E5%85%AC%E6%B0%91%E9%A4%A8%20%E5%88%A5%E5%BA%9C%E5%B8%82%E7%81%AB%E5%A3%B28%E7%B5%84">地図を開く →</a></div>
+    </div>
+    <p class="note">どの会場で開催するかは、日程の欄でご確認ください。</p>
+  </div>
+</section>
+
+<section id="join">
   <div class="wrap">
     <div class="sec-title"><h2>参加の流れ</h2><span>How to join</span></div>
     <ol class="steps">
